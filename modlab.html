@@ -3,8 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tactile Sensor Research: Penn ModLab (Yim Lab)</title>
+    <title>Optical Contact-Sensing Tile: Penn ModLab (Yim Lab)</title>
+    <meta name="description" content="An 18 mm optical fingertip tile that reads press, slide, force, contact location and texture from three LED and phototransistor pairs inside a silicone sleeve.">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff', 100: '#dbeafe', 400: '#60a5fa', 500: '#3b82f6',
+                            600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -21,6 +36,8 @@
             color: var(--text-primary);
             background-color: var(--bg-light);
         }
+
+        .stat-num { font-variant-numeric: tabular-nums; }
     </style>
 </head>
 <body>
@@ -44,43 +61,30 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
                     <span class="inline-block px-3 py-1 mb-4 text-sm font-medium rounded-full bg-blue-100 text-primary-700">Research · Penn ModLab (Yim Lab)</span>
-                    <h1 class="text-4xl font-bold text-gray-900 mb-6">Tactile Sensor Localization</h1>
-                    <p class="text-xl text-gray-600 mb-8">Characterizing a soft touch sensor and training machine-learning models to predict contact position, using a custom CNC plotter rig that collects ground-truth data automatically.</p>
-                    <div class="bg-gray-50 rounded-lg p-6 mb-8">
-                        <h2 class="text-xl font-semibold mb-4">Project Overview</h2>
-                        <ul class="space-y-2 text-gray-600">
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 mr-2 mt-1 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                Arduino ADC acquisition of multi-channel touch-sensor readings
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 mr-2 mt-1 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                Custom CNC plotter for automated, repeatable XY-grid data collection
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="w-5 h-5 mr-2 mt-1 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                Sub-millimeter contact-position prediction from sensor signals
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="flex flex-wrap gap-3">
-                        <a href="https://github.com/ddeliakidis/touch-sensor-research" target="_blank" class="inline-flex items-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary-600 hover:bg-primary-700">
-                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.332-5.467-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23A11.5 11.5 0 0112 5.8c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.806 5.622-5.479 5.92.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .322.218.696.825.578C20.565 21.795 24 17.297 24 12c0-6.63-5.37-12-12-12z"/>
-                            </svg>
-                            GitHub Repository
-                        </a>
+                    <h1 class="text-4xl font-bold text-gray-900 mb-6">Optical Contact-Sensing Tile</h1>
+                    <p class="text-xl text-gray-600 mb-8">An 18 mm fingertip tile that reads press, slide, force and texture from three LED and phototransistor pairs inside a silicone sleeve. I design and build the tile, the test rigs that characterize it, and the models that turn its light signals into measurements.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 rounded-lg p-5">
+                            <p class="stat-num text-3xl font-bold text-primary-600">15 µm</p>
+                            <p class="text-sm text-gray-600 mt-1">smallest press it resolves</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-5">
+                            <p class="stat-num text-3xl font-bold text-primary-600">~20 µm</p>
+                            <p class="text-sm text-gray-600 mt-1">push and slide error on a run the model never saw</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-5">
+                            <p class="stat-num text-3xl font-bold text-primary-600">0.02 N</p>
+                            <p class="text-sm text-gray-600 mt-1">force error against an ATI Nano17</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-5">
+                            <p class="stat-num text-3xl font-bold text-primary-600">97%</p>
+                            <p class="text-sm text-gray-600 mt-1">of new texture passes classified correctly</p>
+                        </div>
                     </div>
                 </div>
                 <div>
-                    <img src="modlab-sensor.png" alt="CAD render of the soft tactile sensor" class="rounded-lg shadow-xl w-full bg-white p-3">
-                    <p class="mt-3 text-sm text-gray-500 text-center">CAD model of the domed soft tactile sensor characterized in this work.</p>
+                    <img src="tile-render.png" alt="Render of the 18 mm hexagonal tile: tan top plate, purple ribbed silicone sleeve, dark base" class="rounded-lg shadow-xl w-full max-w-md mx-auto bg-white p-6">
+                    <p class="mt-3 text-sm text-gray-500 text-center">The 18 mm tile: a printed top plate, a cast Ecoflex sleeve and a printed base.</p>
                 </div>
             </div>
         </div>
@@ -90,103 +94,318 @@
     <section class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Technical Details -->
-                <div class="col-span-2 space-y-8">
+                <div class="lg:col-span-2 space-y-8">
+
+                    <!-- How it works -->
                     <div class="bg-white rounded-lg p-8 shadow-sm">
-                        <h2 class="text-2xl font-bold mb-6">What I Worked On</h2>
-                        <div class="prose max-w-none">
-                            <p class="text-gray-600 mb-4">
-                                As part of Mark Yim's ModLab (the Modular Robotics Laboratory at Penn), I worked on turning a soft tactile sensor into something a robot could actually localize touch with. The challenge is that the raw multi-channel analog signals are noisy and non-linear in the contact position, so the mapping from sensor reading to (x, y) location has to be learned from data.
-                            </p>
-                            <h3 class="text-xl font-semibold mb-4 mt-6">Automated Data Collection</h3>
-                            <p class="text-gray-600 mb-4">
-                                To gather enough labeled data, I built and tuned a custom Arduino-driven CNC plotter that presses the sensor at precisely commanded XY positions. An Arduino ADC samples the sensor's channels at each point, and the commanded coordinates serve as ground truth, yielding a clean, repeatable dataset across the whole sensor surface, including the harder-to-model edges.
-                            </p>
-                            <h3 class="text-xl font-semibold mb-4 mt-6">Analysis & Modeling</h3>
-                            <ul class="list-disc pl-5 space-y-2 text-gray-600">
-                                <li>Calibration and preprocessing pipeline for the raw channel data</li>
-                                <li>Repeatability, noise, and edge-failure characterization across the XY grid</li>
-                                <li>Feature engineering and model comparison (incl. gradient boosting and GPR)</li>
-                                <li>Interior-vs-edge error analysis with uncertainty estimates</li>
-                            </ul>
+                        <h2 class="text-2xl font-bold mb-6">How It Works</h2>
+                        <p class="text-gray-600 mb-4">
+                            The tile has three parts: a printed top plate you touch, a cast Ecoflex 00-50 sleeve that is the only spring, and a thin printed base that mounts to the finger. Inside, two small boards hold three LED and phototransistor pairs spaced 120° apart. The LEDs sit on the board under the top plate and shine down onto phototransistors on the base board.
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            Pressing closes the gap, so all three receivers see more light. Sliding or tilting shifts each beam differently, so the three readings separate push (dz) from slide (dx, dy). Rods stop the plate at 3 mm of travel.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center">
+                            <figure class="sm:col-span-1">
+                                <img src="tile-parts.png" alt="Exploded view of the tile: top plate, silicone sleeve, base" class="mx-auto max-h-72 w-auto">
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">Top plate, sleeve, base.</figcaption>
+                            </figure>
+                            <figure class="sm:col-span-2">
+                                <svg viewBox="0 0 520 260" class="w-full h-auto" role="img" aria-labelledby="ledTitle">
+                                    <title id="ledTitle">Schematic of the LED layout: top view shows three pairs 120 degrees apart; side view shows LEDs on the top board shining down onto phototransistors on the base board</title>
+                                    <!-- Top view -->
+                                    <text x="110" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#374151">Top view</text>
+                                    <polygon points="110,38 191,85 191,179 110,226 29,179 29,85" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+                                    <circle cx="110" cy="132" r="58" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+                                    <g>
+                                        <rect x="102" y="80" width="16" height="16" rx="2" fill="#1f2937"/>
+                                        <circle cx="110" cy="88" r="5" fill="#f59e0b"/>
+                                        <rect x="141" y="149" width="16" height="16" rx="2" fill="#1f2937"/>
+                                        <circle cx="149" cy="157" r="5" fill="#f59e0b"/>
+                                        <rect x="63" y="149" width="16" height="16" rx="2" fill="#1f2937"/>
+                                        <circle cx="71" cy="157" r="5" fill="#f59e0b"/>
+                                    </g>
+                                    <path d="M110 132 L110 98 M110 132 L140 150 M110 132 L80 150" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+                                    <path d="M118 118 A16 16 0 0 1 124 140" fill="none" stroke="#6b7280" stroke-width="1"/>
+                                    <text x="130" y="128" font-size="11" fill="#4b5563">120°</text>
+                                    <text x="110" y="248" text-anchor="middle" font-size="11" fill="#6b7280">18 mm across flats</text>
+
+                                    <!-- Side view -->
+                                    <text x="385" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#374151">Side view</text>
+                                    <path d="M385 26 L385 44" stroke="#2563eb" stroke-width="2"/>
+                                    <path d="M379 38 L385 46 L391 38" fill="none" stroke="#2563eb" stroke-width="2"/>
+                                    <text x="398" y="40" font-size="11" fill="#2563eb">press</text>
+                                    <rect x="285" y="50" width="200" height="16" rx="3" fill="#e7d3b4" stroke="#b08d5b"/>
+                                    <rect x="285" y="66" width="14" height="140" fill="#a78bfa" opacity="0.85"/>
+                                    <rect x="471" y="66" width="14" height="140" fill="#a78bfa" opacity="0.85"/>
+                                    <rect x="315" y="68" width="140" height="10" rx="2" fill="#34d399"/>
+                                    <polygon points="345,84 325,176 365,176" fill="#fde68a" opacity="0.7"/>
+                                    <polygon points="425,84 405,176 445,176" fill="#fde68a" opacity="0.7"/>
+                                    <rect x="339" y="78" width="12" height="7" rx="1" fill="#f59e0b"/>
+                                    <rect x="419" y="78" width="12" height="7" rx="1" fill="#f59e0b"/>
+                                    <rect x="338" y="176" width="14" height="8" rx="1" fill="#1f2937"/>
+                                    <rect x="418" y="176" width="14" height="8" rx="1" fill="#1f2937"/>
+                                    <rect x="315" y="184" width="140" height="10" rx="2" fill="#34d399"/>
+                                    <rect x="285" y="206" width="200" height="16" rx="3" fill="#4b5563"/>
+                                    <path d="M385 112 L385 150" stroke="#6b7280" stroke-width="1"/>
+                                    <path d="M381 116 L385 110 L389 116 M381 146 L385 152 L389 146" fill="none" stroke="#6b7280" stroke-width="1"/>
+                                    <text x="392" y="135" font-size="11" fill="#4b5563">gap</text>
+                                    <!-- Legend -->
+                                    <circle cx="282" cy="242" r="5" fill="#f59e0b"/>
+                                    <text x="291" y="246" font-size="11" fill="#4b5563">LED, top board</text>
+                                    <rect x="377" y="236" width="11" height="11" rx="1" fill="#1f2937"/>
+                                    <text x="393" y="246" font-size="11" fill="#4b5563">phototransistor, base</text>
+                                </svg>
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">Where the LEDs sit (schematic, not to scale). 18 mm wide, 16 mm tall, 3 mm of travel.</figcaption>
+                            </figure>
                         </div>
+                    </div>
+
+                    <!-- Test rigs -->
+                    <div class="bg-white rounded-lg p-8 shadow-sm">
+                        <h2 class="text-2xl font-bold mb-6">The Test Rigs</h2>
+                        <p class="text-gray-600 mb-6">
+                            For displacement tests, a CNC grips the top plate and moves it while the base stays fixed, so every sample has a known dx, dy and dz. For force calibration, an ATI Nano17 force sensor rides on the CNC head and a printed tip presses the tile. In both setups a Feather S2 samples the three phototransistors at about 2 kHz and Python scripts run each test.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-start">
+                            <figure class="sm:col-span-2">
+                                <img src="tile-rig-displacement.jpg" alt="CNC gripping the top plate of the tile, with sensor wiring in the foreground" class="rounded-lg w-full object-cover">
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">Displacement rig: the CNC holds the top plate and moves it.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="tile-ati.jpg" alt="ATI Nano17 force sensor on the CNC head pressing the tile" class="rounded-lg w-full object-cover">
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">ATI Nano17 in the load path.</figcaption>
+                            </figure>
+                        </div>
+                        <figure class="mt-6">
+                            <img src="tile-rig-force.jpg" alt="Desktop CNC with the force sensor and a breadboard of acquisition electronics" class="rounded-lg w-full max-w-xl mx-auto object-cover">
+                            <figcaption class="mt-2 text-sm text-gray-500 text-center">Force-calibration setup: CNC, ATI Nano17 and the Feather S2 acquisition board.</figcaption>
+                        </figure>
                     </div>
 
                     <!-- Results -->
                     <div class="bg-white rounded-lg p-8 shadow-sm">
                         <h2 class="text-2xl font-bold mb-6">Results</h2>
-                        <img src="modlab-predictions.png" alt="Predicted vs actual contact position" class="w-full rounded-lg mb-6 bg-white p-3 border border-gray-100">
-                        <p class="text-gray-600 mb-6">
-                            The best model (gradient boosting on the combined feature set) predicted contact position to roughly sub-millimeter accuracy (interior mean absolute error of about 0.77 mm in X and 0.39 mm in Y), with edge regions, as expected, somewhat harder to localize.
-                        </p>
-                        <img src="modlab-heatmap.png" alt="Sensor signal vs position heatmaps" class="w-full rounded-lg bg-white p-3 border border-gray-100">
-                        <p class="mt-3 text-sm text-gray-500 text-center">Mean raw sensor value across the XY grid for several channels, revealing the spatial response of the sensor.</p>
-                    </div>
 
-                    <!-- Lab Setup -->
-                    <div class="bg-white rounded-lg p-8 shadow-sm">
-                        <h2 class="text-2xl font-bold mb-6">The Test Rig</h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
-                            <figure>
-                                <img src="modlab-cnc.jpg" alt="Custom CNC plotter rig pressing the tactile sensor" class="rounded-lg w-full object-cover">
-                                <figcaption class="mt-2 text-sm text-gray-500 text-center">The CNC plotter rig that presses the sensor at commanded XY positions, with the Arduino acquisition wiring in the foreground.</figcaption>
+                        <h3 class="text-xl font-semibold mb-3">A clean, repeatable press</h3>
+                        <img src="tile-press-curve.png" alt="Signal versus press depth for the three channels and their sum, loading and unloading" class="w-full rounded-lg mb-3 bg-white p-2 border border-gray-100">
+                        <p class="text-gray-600 mb-10">
+                            Centre presses from 0 to 0.5 mm in 50 µm steps, three cycles (solid is loading, dashed is unloading). All three channels respond smoothly and stay linear over the first 0.45 mm (R² of 0.99 or better), at about 20 mV per 0.1 mm. With 2 to 3 mV of noise per channel, that works out to about 15 µm of resolution. Hysteresis is about 5 to 6%, and the zero returns within 2 mV between cycles.
+                        </p>
+
+                        <h3 class="text-xl font-semibold mb-3">Reading push and slide</h3>
+                        <img src="tile-disp-pred.png" alt="Predicted versus true dx, dy and dz on held-out data" class="w-full rounded-lg mb-3 bg-white p-2 border border-gray-100">
+                        <div class="grid grid-cols-3 gap-4 mb-4">
+                            <div class="text-center bg-gray-50 rounded-lg py-3"><p class="stat-num text-2xl font-bold text-gray-900">27 µm</p><p class="text-sm text-gray-500">sideways X (dx)</p></div>
+                            <div class="text-center bg-gray-50 rounded-lg py-3"><p class="stat-num text-2xl font-bold text-gray-900">21 µm</p><p class="text-sm text-gray-500">sideways Y (dy)</p></div>
+                            <div class="text-center bg-gray-50 rounded-lg py-3"><p class="stat-num text-2xl font-bold text-gray-900">19 µm</p><p class="text-sm text-gray-500">press depth (dz)</p></div>
+                        </div>
+                        <p class="text-gray-600 mb-10">
+                            The CNC moved the top plate to 1,677 random poses over three runs, up to 0.5 mm sideways and 0.3 mm down. A small neural network maps the three signals to dx, dy and dz. The errors above are on a run and positions the model never saw, averaging about nine readings; a single reading gives 74, 60 and 26 µm.
+                        </p>
+
+                        <h3 class="text-xl font-semibold mb-3">Force against an ATI Nano17</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-6 items-center mb-3">
+                            <figure class="sm:col-span-3">
+                                <img src="tile-force-fit.png" alt="Optical force estimate versus ATI force, development and held-out test presses" class="w-full rounded-lg bg-white p-2 border border-gray-100">
                             </figure>
-                            <figure>
-                                <video src="modlab-demo.mov" class="rounded-lg w-full bg-black" controls playsinline preload="metadata"></video>
-                                <figcaption class="mt-2 text-sm text-gray-500 text-center">A previously built rig in action, collecting ground-truth data across the sensor surface. <a href="modlab-demo.mov" target="_blank" class="text-primary-600 hover:text-primary-700">Open video</a>.</figcaption>
+                            <figure class="sm:col-span-2">
+                                <video src="tile-force-live.mp4" poster="tile-force-live.jpg" class="rounded-lg w-full max-h-96 bg-black" controls muted loop playsinline preload="none"></video>
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">Live force readout while the CNC presses.</figcaption>
                             </figure>
                         </div>
-                        <p class="text-gray-600 mt-6">
-                            Driving the sensor with a CNC plotter (a repurposed SainSmart Genmitsu router under GRBL) makes the dataset clean and repeatable: each sample pairs the sensor's raw channel readings with a precisely commanded contact coordinate, which becomes the ground-truth label for the localization models.
+                        <p class="text-gray-600 mb-10">
+                            Centre presses with the Nano17 in the load path, 12 cycles: trained on 9 and tested on 3 held-out cycles, the optical estimate tracks the reference with 0.02 N RMS error. These are centre presses only; shear and torque are not calibrated yet.
+                        </p>
+
+                        <h3 class="text-xl font-semibold mb-3">Where was it pressed?</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-6 items-center mb-3">
+                            <figure class="sm:col-span-3">
+                                <img src="tile-location.png" alt="Predicted press locations with optics only (left) and with optics plus IMU (right)" class="w-full rounded-lg bg-white p-2 border border-gray-100">
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">Circles: true press centre. Dots: model guess with that site held out. Left: LEDs only. Right: LEDs plus IMU tilt.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="tile-imu-mount.png" alt="IMU board mounted on the top plate of the tile" class="w-full rounded-lg bg-white">
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">IMU on the top plate.</figcaption>
+                            </figure>
+                        </div>
+                        <p class="text-gray-600 mb-10">
+                            Nine press sites (the centre plus eight on a 13 mm ring), each held out in turn. From the light signals alone, the location estimate was no better than always guessing the centre: the three channels move together, so they carry little direction. An MPU-6050 IMU on the top plate measures the plate angle. With it, location error drops from about 12 mm to 2 mm and off-centre force error from 0.13 N to 0.04 N. This is one session so far, so it needs repeats.
+                        </p>
+
+                        <h3 class="text-xl font-semibold mb-3">Reading the plate angle</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start mb-3">
+                            <figure>
+                                <video src="tile-imu-demo.mp4" poster="tile-imu-demo.jpg" class="rounded-lg w-full bg-black" controls muted loop playsinline preload="none"></video>
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">Tilting the tile by hand: the plate view follows.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="tile-imu-replay.png" alt="Viewer frame showing the plate tilted 10.1 degrees during an edge press" class="w-full rounded-lg">
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">Edge press at 0.67 N: the IMU reads 10.1° (dashed outline, exaggerated).</figcaption>
+                            </figure>
+                        </div>
+                        <p class="text-gray-600 mb-10">
+                            The IMU gives the plate angle directly, and the live viewer tilts its plate to match. With that angle calibrated, the same tile can also work as a whisker.
+                        </p>
+
+                        <h3 class="text-xl font-semibold mb-3">Feeling texture</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-6 items-center mb-3">
+                            <figure class="sm:col-span-3">
+                                <img src="tile-texture-coupons.png" alt="Four printed texture coupons: flat, and ridges at 2, 3 and 4 mm pitch" class="w-full rounded-lg bg-white p-2 border border-gray-100">
+                            </figure>
+                            <figure class="sm:col-span-2">
+                                <img src="tile-texture-confusion.png" alt="Confusion matrix for texture classification on unseen passes" class="w-full rounded-lg bg-white p-2 border border-gray-100">
+                            </figure>
+                        </div>
+                        <p class="text-gray-600">
+                            The CNC slides four printed coupons (flat, and ridges at 2, 3 and 4 mm pitch) across the tile at 1 and 2 mm/s, 10 passes each. A simple classifier on the vibration spectrum sorts 97% of unseen passes correctly, against 25% for chance. These passes come from one session, so a second-day test is next.
+                        </p>
+                    </div>
+
+                    <!-- Live readout -->
+                    <div class="bg-white rounded-lg p-8 shadow-sm">
+                        <h2 class="text-2xl font-bold mb-6">Live Readout</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-6 items-start">
+                            <figure class="sm:col-span-2">
+                                <video src="tile-plate-view.mp4" poster="tile-plate-view.jpg" class="rounded-lg w-full max-h-[32rem] bg-black" controls muted loop playsinline preload="none"></video>
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">3D view of the top plate moving relative to the bottom plate.</figcaption>
+                            </figure>
+                            <figure class="sm:col-span-3">
+                                <video src="tile-finger-press.mp4" poster="tile-finger-press.jpg" class="rounded-lg w-full bg-black" controls muted loop playsinline preload="none"></video>
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">Pressing the tile by hand with the live force readout.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <!-- How I got here -->
+                    <div class="bg-white rounded-lg p-8 shadow-sm">
+                        <h2 class="text-2xl font-bold mb-6">How I Got Here</h2>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <figure class="bg-gray-50 rounded-lg p-3">
+                                <img src="tile-proto-led-pair.jpg" alt="Single LED and phototransistor pair on a breadboard" class="w-full h-32 object-cover rounded">
+                                <figcaption class="mt-2"><p class="font-semibold text-gray-900 text-sm">Single LED pair</p><p class="text-sm text-gray-500">Light tracks distance</p></figcaption>
+                            </figure>
+                            <figure class="bg-gray-50 rounded-lg p-3">
+                                <img src="tile-proto-3led.jpg" alt="Three-LED perfboard prototype" class="w-full h-32 object-cover rounded">
+                                <figcaption class="mt-2"><p class="font-semibold text-gray-900 text-sm">3-LED perfboard</p><p class="text-sm text-gray-500">Worked, but noisy and hand-aligned</p></figcaption>
+                            </figure>
+                            <figure class="bg-gray-50 rounded-lg p-3">
+                                <img src="tile-proto-25mm.png" alt="Render of the 25 mm printed spring tile" class="w-full h-32 object-contain rounded bg-white">
+                                <figcaption class="mt-2"><p class="font-semibold text-gray-900 text-sm">Printed spring tiles</p><p class="text-sm text-gray-500">36 mm, then 25 mm: too big</p></figcaption>
+                            </figure>
+                            <figure class="bg-blue-50 rounded-lg p-3 ring-1 ring-primary-400">
+                                <img src="tile-render.png" alt="Render of the 18 mm silicone tile" class="w-full h-32 object-contain rounded bg-white">
+                                <figcaption class="mt-2"><p class="font-semibold text-gray-900 text-sm">18 mm silicone tile</p><p class="text-sm text-gray-500">The tile on this page</p></figcaption>
+                            </figure>
+                        </div>
+                        <p class="text-gray-600 mt-4">Each step made the sensor smaller, softer and easier to build.</p>
+
+                        <h3 class="text-xl font-semibold mb-3 mt-10">Earlier prototype: learning contact position</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-start mb-4">
+                            <figure>
+                                <img src="modlab-sensor.png" alt="CAD render of the earlier domed soft sensor" class="rounded-lg w-full bg-white border border-gray-100 p-2">
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">The earlier domed sensor.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="modlab-cnc.jpg" alt="CNC plotter rig pressing the earlier sensor" class="rounded-lg w-full object-cover">
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">CNC plotter rig with Arduino acquisition.</figcaption>
+                            </figure>
+                            <figure>
+                                <img src="modlab-predictions.png" alt="Predicted versus actual contact position for the earlier sensor" class="rounded-lg w-full bg-white border border-gray-100 p-2">
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">Predicted vs. actual contact position.</figcaption>
+                            </figure>
+                        </div>
+                        <p class="text-gray-600 mb-6">
+                            Before the tile, I built the automated data pipeline on an earlier domed soft sensor. A CNC plotter (a SainSmart Genmitsu under GRBL) pressed it at commanded XY positions while an Arduino ADC logged its channels, and the commanded coordinates became ground-truth labels. Gradient-boosting and GPR models learned contact position from that data, reaching an interior mean absolute error of about 0.77 mm in X and 0.39 mm in Y. The rig and the analysis habits from that work carried over to the tile.
+                        </p>
+                        <a href="https://github.com/ddeliakidis/touch-sensor-research" target="_blank" rel="noopener" class="inline-flex items-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary-600 hover:bg-primary-700">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.332-5.467-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23A11.5 11.5 0 0112 5.8c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.873.118 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.806 5.622-5.479 5.92.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .322.218.696.825.578C20.565 21.795 24 17.297 24 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                            Earlier prototype code on GitHub
+                        </a>
+                    </div>
+
+                    <!-- Next -->
+                    <div class="bg-white rounded-lg p-8 shadow-sm">
+                        <h2 class="text-2xl font-bold mb-6">Next: Modular 9.4 mm Tiles</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-5 gap-6 items-center mb-4">
+                            <figure class="sm:col-span-2">
+                                <img src="tile-hex-cell.png" alt="Render of a single 9.4 mm hexagonal cell" class="mx-auto max-h-56 w-auto">
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">One 9.4 mm hexagonal cell.</figcaption>
+                            </figure>
+                            <figure class="sm:col-span-3">
+                                <img src="tile-hex-cluster.png" alt="Render of several hexagonal cells mounted together on one base" class="w-full">
+                                <figcaption class="mt-2 text-sm text-gray-500 text-center">Cells connect on any side, so the same tiles can build different shapes.</figcaption>
+                            </figure>
+                        </div>
+                        <p class="text-gray-600">
+                            The goal is a 9.4 mm hexagonal tile, sized for a robot fingertip, that connects to its neighbours on any side; a seven-cell flower is one example layout. Before shrinking, I plan to map contact location with a ball tip, repeat the IMU sessions on new days, and rerun the texture tests on a new day.
                         </p>
                     </div>
                 </div>
 
                 <!-- Sidebar -->
                 <div class="space-y-6">
-                    <!-- Technologies -->
                     <div class="bg-white rounded-lg p-6 shadow-sm">
                         <h3 class="text-xl font-semibold mb-4">Tools & Technologies</h3>
                         <div class="flex flex-wrap gap-2">
                             <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">Python</span>
-                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">scikit-learn</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">NumPy / pandas</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">Matplotlib</span>
                             <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">Arduino / C++</span>
-                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">ADC</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">Feather S2</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">ATI Nano17</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">MPU-6050 IMU</span>
                             <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">CNC / GRBL</span>
                             <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">3D Printing</span>
-                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">Pandas</span>
-                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">Matplotlib</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">Silicone Casting</span>
                         </div>
                     </div>
 
-                    <!-- Highlights -->
                     <div class="bg-white rounded-lg p-6 shadow-sm">
                         <h3 class="text-xl font-semibold mb-4">Highlights</h3>
                         <ul class="space-y-3 text-gray-600">
                             <li class="flex items-start">
                                 <div class="w-2 h-2 mt-2 bg-primary-600 rounded-full flex-shrink-0"></div>
-                                <p class="ml-3">Built the full rig: sensor mount, CNC plotter, and acquisition firmware</p>
+                                <p class="ml-3">Designed and built the tile: printed plates, cast silicone sleeve, LED boards</p>
                             </li>
                             <li class="flex items-start">
                                 <div class="w-2 h-2 mt-2 bg-primary-600 rounded-full flex-shrink-0"></div>
-                                <p class="ml-3">~0.4-0.8 mm position error from learned models</p>
+                                <p class="ml-3">About 20 µm push and slide error and 0.02 N force error on held-out data</p>
                             </li>
                             <li class="flex items-start">
                                 <div class="w-2 h-2 mt-2 bg-primary-600 rounded-full flex-shrink-0"></div>
-                                <p class="ml-3">Quantified where and why the sensor is hardest to localize</p>
+                                <p class="ml-3">IMU plate-angle calibration for contact location and whisker use</p>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-2 h-2 mt-2 bg-primary-600 rounded-full flex-shrink-0"></div>
+                                <p class="ml-3">97% texture classification across four surfaces</p>
                             </li>
                         </ul>
                     </div>
 
-                    <!-- Details -->
                     <div class="bg-white rounded-lg p-6 shadow-sm">
                         <h3 class="text-xl font-semibold mb-4">Details</h3>
                         <div class="space-y-3 text-gray-600">
-                            <p><strong>Lab:</strong> Penn ModLab (Modular Robotics Lab)</p>
+                            <p><strong>Lab:</strong> Penn ModLab (Modular Robotics Lab), GRASP</p>
                             <p><strong>PI:</strong> Prof. Mark Yim</p>
-                            <p><strong>Focus:</strong> Tactile sensing & ML localization</p>
-                            <p><strong>Role:</strong> Hardware rig + data & modeling</p>
+                            <p><strong>Period:</strong> Jan 2026 to present</p>
+                            <p><strong>Focus:</strong> Optical tactile sensing for robot fingertips</p>
+                            <p><strong>Role:</strong> Sensor design, fabrication, test rigs, data and modeling</p>
                         </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <h3 class="text-xl font-semibold mb-4">Tile at a Glance</h3>
+                        <dl class="grid grid-cols-2 gap-y-2 text-gray-600 text-sm">
+                            <dt>Size</dt><dd class="text-gray-900">18 mm across flats</dd>
+                            <dt>Height</dt><dd class="text-gray-900">16.2 mm</dd>
+                            <dt>Travel</dt><dd class="text-gray-900">3 mm</dd>
+                            <dt>Spring</dt><dd class="text-gray-900">Ecoflex 00-50 sleeve</dd>
+                            <dt>Sensing</dt><dd class="text-gray-900">3 LED and phototransistor pairs</dd>
+                            <dt>Sampling</dt><dd class="text-gray-900">~2 kHz</dd>
+                        </dl>
                     </div>
                 </div>
             </div>
@@ -201,6 +420,6 @@
                 <a href="index.html" class="text-white hover:text-primary-400">Back to Portfolio</a>
             </div>
         </div>
-      </footer>
+    </footer>
 </body>
 </html>
