@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportsBall Robot (MEAM 5100)</title>
+    <meta name="description" content="A 3D-printed mecanum robot that follows walls, climbs a ramp and drops cubes into goals.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff', 100: '#dbeafe', 400: '#60a5fa', 500: '#3b82f6',
+                            600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --bg-light: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-light);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2 text-gray-900 hover:text-primary-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    <span>Back to Portfolio</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Project Hero -->
+    <section class="bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block px-3 py-1 mb-4 text-sm font-medium rounded-full bg-blue-100 text-primary-700">MEAM 5100 · Mechatronics</span>
+                    <h1 class="text-4xl font-bold text-gray-900 mb-6">SportsBall Robot</h1>
+                    <p class="text-xl text-gray-600 mb-8">A 3D-printed robot that follows walls, climbs a ramp and drops cubes into goals, either on its own or driven from a phone.</p>
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h2 class="text-xl font-semibold mb-4">Project Overview</h2>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start"><svg class="w-5 h-5 mr-2 mt-1 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Completed 12 of the 13 course tasks. The one it missed was finding loose cubes on its own.</span></li>
+                            <li class="flex items-start"><svg class="w-5 h-5 mr-2 mt-1 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Mecanum wheels let it slide sideways to line up with walls and goals</span></li>
+                            <li class="flex items-start"><svg class="w-5 h-5 mr-2 mt-1 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>Knows where it is by combining a Vive tracker, a computer mouse sensor and a gyro</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <img src="meam-robot-front.jpg" alt="Black and green 3D-printed robot with four mecanum wheels and a green bucket at the front" class="rounded-lg shadow-xl w-full object-cover">
+                    <p class="mt-3 text-sm text-gray-500 text-center">The finished robot, with its bucket raised.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Details -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-8 min-w-0">
+                    <div class="bg-white rounded-lg p-8 shadow-sm">
+                        <h2 class="text-2xl font-bold mb-6">How It Works</h2>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start"><div class="w-2 h-2 mt-2 bg-primary-600 rounded-full flex-shrink-0"></div><p class="ml-3"><strong class="text-gray-900">Driving.</strong> An ESP32 hosts a web page on its own Wi-Fi network. You can drive from a phone or start an autonomous task with one tap.</p></li>
+                            <li class="flex items-start"><div class="w-2 h-2 mt-2 bg-primary-600 rounded-full flex-shrink-0"></div><p class="ml-3"><strong class="text-gray-900">Position.</strong> The Vive readings jump around too much to steer by, so the robot tracks its own motion with the mouse sensor and gyro every 20 ms and uses the Vive to correct the drift.</p></li>
+                            <li class="flex items-start"><div class="w-2 h-2 mt-2 bg-primary-600 rounded-full flex-shrink-0"></div><p class="ml-3"><strong class="text-gray-900">Wall following.</strong> A distance sensor on the side keeps it about 100 mm from the wall, while an ultrasonic sensor in front looks for corners and boxes.</p></li>
+                            <li class="flex items-start"><div class="w-2 h-2 mt-2 bg-primary-600 rounded-full flex-shrink-0"></div><p class="ml-3"><strong class="text-gray-900">Bucket.</strong> One servo moves it through an uneven linkage, so it tips back to carry a cube and forward to pour it over a goal wall.</p></li>
+                        </ul>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6 items-start">
+                        <figure>
+                            <img src="meam-robot-side.jpg" alt="Side view of the robot" loading="lazy" class="w-full h-72 object-cover rounded-lg">
+                            <figcaption class="mt-2 text-sm text-gray-500 text-center">Side view.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="meam-robot-underside.jpg" alt="Underside of the robot showing the mouse sensor board" loading="lazy" class="w-full h-72 object-cover rounded-lg">
+                            <figcaption class="mt-2 text-sm text-gray-500 text-center">The mouse sensor under the base.</figcaption>
+                        </figure>
+                        </div>
+                        <div class="mt-6">
+                        <figure>
+                            <img src="meam-bucket-positions.png" alt="Drawing of the bucket linkage in its down, carry and pour positions" loading="lazy" class="w-full max-w-xl mx-auto rounded-lg bg-white">
+                            <figcaption class="mt-2 text-sm text-gray-500 text-center">The three bucket positions.</figcaption>
+                        </figure>
+                        </div>
+
+                    </div>
+
+                    <div class="bg-white rounded-lg p-8 shadow-sm">
+                        <h2 class="text-2xl font-bold mb-6">Electronics and Software</h2>
+                        <p class="text-gray-600 mb-6">The main ESP32 runs the motors, servos, range sensors and web page. A second ESP32 reads the mouse and gyro and sends the data over 100 times a second. Fast sensor reading runs in its own FreeRTOS task.</p>
+                        <figure>
+                            <img src="meam-block-diagram.png" alt="Block diagram: two ESP32 boards, sensors, motor drivers and servos" loading="lazy" class="w-full rounded-lg bg-white border border-gray-100 p-2">
+                            <figcaption class="mt-2 text-sm text-gray-500 text-center">System block diagram.</figcaption>
+                        </figure>
+                        <div class="mt-6">
+                        <figure>
+                            <img src="meam-web-page.png" alt="Three views of the robot web page: driving, autonomous tasks, servos and sensors" loading="lazy" class="w-full rounded-lg bg-white border border-gray-100 p-2">
+                            <figcaption class="mt-2 text-sm text-gray-500 text-center">The web page we used to drive, start tasks and tune settings.</figcaption>
+                        </figure>
+                        </div>
+
+                    </div>
+
+                    <div class="bg-white rounded-lg p-8 shadow-sm">
+                        <h2 class="text-2xl font-bold mb-6">What We Had to Fix</h2>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start"><div class="w-2 h-2 mt-2 bg-primary-600 rounded-full flex-shrink-0"></div><p class="ml-3"><strong class="text-gray-900">Tracks to wheels.</strong> Our first version ran on 3D-printed tracks. The friction in 52 printed joints was too much for its two motors, so we switched to four motors with mecanum wheels.</p></li>
+                            <li class="flex items-start"><div class="w-2 h-2 mt-2 bg-primary-600 rounded-full flex-shrink-0"></div><p class="ml-3"><strong class="text-gray-900">Random restarts.</strong> The ESP32 kept rebooting mid-run. We made it report the reason for each restart, traced it to voltage dips when the motors started, and fixed the ground wiring.</p></li>
+                            <li class="flex items-start"><div class="w-2 h-2 mt-2 bg-primary-600 rounded-full flex-shrink-0"></div><p class="ml-3"><strong class="text-gray-900">Climbing the ramp.</strong> The wheels slipped, so it climbs at full power while wall following steers. The gyro tells it when it reaches the top.</p></li>
+                        </ul>
+                        <div class="mt-6">
+                        <figure>
+                            <img src="meam-tracked-version.png" alt="Drawing of the first version of the robot with printed tracks" loading="lazy" class="w-full max-w-xl mx-auto rounded-lg bg-white">
+                            <figcaption class="mt-2 text-sm text-gray-500 text-center">The first version, on printed tracks.</figcaption>
+                        </figure>
+                        </div>
+
+                    </div>
+
+                    <div class="bg-white rounded-lg p-8 shadow-sm">
+                        <h2 class="text-2xl font-bold mb-6">Results</h2>
+                        <div class="overflow-x-auto"><table class="w-full text-left text-gray-600">
+                            <thead><tr class="border-b border-gray-200 text-gray-900"><th class="py-2 pr-4 font-semibold">Task</th><th class="py-2 pr-4 font-semibold">Result</th></tr></thead>
+                            <tbody>
+                                <tr class="border-b border-gray-100"><td class="py-2 pr-4">Pick up and score a cube (manual)</td><td class="py-2 pr-4">Worked</td></tr>
+                                <tr class="border-b border-gray-100"><td class="py-2 pr-4">Drive up the ramp</td><td class="py-2 pr-4">Worked</td></tr>
+                                <tr class="border-b border-gray-100"><td class="py-2 pr-4">Hit a moving robot</td><td class="py-2 pr-4">Worked</td></tr>
+                                <tr class="border-b border-gray-100"><td class="py-2 pr-4">Follow the wall for a full lap (autonomous)</td><td class="py-2 pr-4">Worked</td></tr>
+                                <tr class="border-b border-gray-100"><td class="py-2 pr-4">Drive to three set locations (autonomous)</td><td class="py-2 pr-4">Worked</td></tr>
+                                <tr class="border-b border-gray-100"><td class="py-2 pr-4">Score in the high goal (autonomous)</td><td class="py-2 pr-4">Worked</td></tr>
+                                <tr class="border-b border-gray-100"><td class="py-2 pr-4">Score in the low goal (autonomous)</td><td class="py-2 pr-4">Worked, though the cube did not always clear the wall</td></tr>
+                                <tr class="border-b border-gray-100"><td class="py-2 pr-4">Find the beacon and score in the active goal (autonomous)</td><td class="py-2 pr-4">Worked</td></tr>
+                                <tr class="border-b border-gray-100"><td class="py-2 pr-4">Find and score loose cubes (autonomous)</td><td class="py-2 pr-4">Did not work: no sensor could see a cube</td></tr>
+                            </tbody>
+                        </table></div>
+                        <p class="text-sm text-gray-500 mt-4">The other four tasks, covering the basic requirements, soldering and reading the beacon, also worked.</p>
+
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <h3 class="text-xl font-semibold mb-4">Stack</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">ESP32</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">C++ / Arduino</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">FreeRTOS</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">Sensor fusion</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">Closed-loop control</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">Motor drivers</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">CAD</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">3D printing</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm text-gray-700">Soldering</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <h3 class="text-xl font-semibold mb-4">Details</h3>
+                        <div class="space-y-3 text-gray-600">
+                            <p><strong>Course:</strong> MEAM 5100, Design of Mechatronic Systems, University of Pennsylvania</p>
+                            <p><strong>Team:</strong> Dimitris Deliakidis, Ben Sirota, Linqi Zhe</p>
+                            <p><strong>Period:</strong> Fall 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <p>&copy; 2026 Dimitris Deliakidis. All rights reserved.</p>
+                <a href="index.html" class="text-white hover:text-primary-400">Back to Portfolio</a>
+            </div>
+        </div>
+      </footer>
+</body>
+</html>
